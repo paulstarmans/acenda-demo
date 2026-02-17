@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_acenda_crm_e",
+  "scopeId": "abcfa9ae2b0bf2900698f61cf891bf04",
+  "name": "Acenda CRM Extensions",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}

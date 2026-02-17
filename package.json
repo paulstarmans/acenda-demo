@@ -1,0 +1,18 @@
+{
+    "name": "x-snc-acenda-crm-extensions",
+    "version": "1.0.0",
+    "description": "[BUILD AGENT GENERATED]:  Australian financial services extensions for FSO including adviser accreditation tracking, RG271 complaint compliance, retention management, and distribution analytics.",
+    "license": "UNLICENSED",
+    "scripts": {
+        "build": "now-sdk build",
+        "deploy": "now-sdk install",
+        "transform": "now-sdk transform",
+        "types": "now-sdk dependencies"
+    },
+    "devDependencies": {
+        "@servicenow/sdk": "4.2.0",
+        "@servicenow/glide": "26.0.1",
+        "eslint": "8.50.0",
+        "@servicenow/eslint-plugin-sdk-app-plugin": "4.2.0"
+    }
+}
