@@ -1,16 +1,28 @@
 import '@servicenow/sdk/global'
-import { Table, ReferenceColumn, StringColumn, DecimalColumn, ChoiceColumn, DateTimeColumn, BooleanColumn, DateColumn } from '@servicenow/sdk/core'
+import {
+    Table,
+    ReferenceColumn,
+    StringColumn,
+    DecimalColumn,
+    ChoiceColumn,
+    DateTimeColumn,
+    BooleanColumn,
+    DateColumn,
+} from '@servicenow/sdk/core'
 
-// Save Offer Applied Table - extends task for assignment and approval workflow
+// Save Offer Applied Table - extends sn_bom_financial_service (FSO case) for assignment and approval workflow
 export const x_snc_acenda_crm_e_save_offer_applied = Table({
     name: 'x_snc_acenda_crm_e_save_offer_applied',
     label: 'Save Offer Applied',
-    extends: 'task',
+    extends: 'sn_bom_financial_service',
     schema: {
         x_snc_acenda_crm_e_customer: ReferenceColumn({
             label: 'Customer',
             referenceTable: 'csm_consumer',
             mandatory: true,
+            attributes: {
+                encode_utf8: false,
+            },
         }),
         x_snc_acenda_crm_e_policy_number: StringColumn({
             label: 'Policy Number',
@@ -20,6 +32,9 @@ export const x_snc_acenda_crm_e_save_offer_applied = Table({
             label: 'Save Offer',
             referenceTable: 'x_snc_acenda_crm_e_save_offer',
             mandatory: true,
+            attributes: {
+                encode_utf8: false,
+            },
         }),
         x_snc_acenda_crm_e_offer_value: DecimalColumn({
             label: 'Offer Value',
@@ -36,6 +51,7 @@ export const x_snc_acenda_crm_e_save_offer_applied = Table({
                 no_longer_needed: { label: 'No Longer Needed', sequence: 4 },
                 other: { label: 'Other', sequence: 5 },
             },
+            dropdown: 'dropdown_with_none',
         }),
         x_snc_acenda_crm_e_reason_details: StringColumn({
             label: 'Reason Details',
@@ -53,20 +69,27 @@ export const x_snc_acenda_crm_e_save_offer_applied = Table({
                 expired: { label: 'Expired', sequence: 4 },
                 cancelled: { label: 'Cancelled', sequence: 5 },
             },
+            dropdown: 'dropdown_with_none',
         }),
         x_snc_acenda_crm_e_requested_by: ReferenceColumn({
             label: 'Requested By',
             referenceTable: 'sys_user',
             mandatory: true,
             default: 'javascript:gs.getUserID()',
+            attributes: {
+                encode_utf8: false,
+            },
         }),
         x_snc_acenda_crm_e_requested_date: DateTimeColumn({
             label: 'Requested Date',
-            default: 'javascript:gs.nowDateTime()',
+            default: 'javascript:new GlideDateTime().getDisplayValue()',
         }),
         x_snc_acenda_crm_e_approved_by: ReferenceColumn({
             label: 'Approved By',
             referenceTable: 'sys_user',
+            attributes: {
+                encode_utf8: false,
+            },
         }),
         x_snc_acenda_crm_e_approval_date: DateTimeColumn({
             label: 'Approval Date',
@@ -84,6 +107,9 @@ export const x_snc_acenda_crm_e_save_offer_applied = Table({
         x_snc_acenda_crm_e_applied_by: ReferenceColumn({
             label: 'Applied By',
             referenceTable: 'sys_user',
+            attributes: {
+                encode_utf8: false,
+            },
         }),
         x_snc_acenda_crm_e_customer_accepted: BooleanColumn({
             label: 'Customer Accepted',
@@ -105,14 +131,13 @@ export const x_snc_acenda_crm_e_save_offer_applied = Table({
             default: false,
         }),
     },
-    actions: ['create', 'read', 'update', 'delete'],
-    display: 'number',
+    actions: ['read', 'update', 'create'],
     accessible_from: 'package_private',
     allow_client_scripts: true,
     allow_new_fields: true,
     allow_ui_actions: true,
     allow_web_service_access: true,
-    extensible: true,
+    extensible: false,
     audit: true,
     auto_number: {
         prefix: 'SOA',

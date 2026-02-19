@@ -3,8 +3,8 @@ import { BusinessRule } from '@servicenow/sdk/core'
 import { setExpiredStatus } from '../../server/save_offer_applied_logic.js'
 
 BusinessRule({
-    $id: Now.ID['set_expired_status'],
-    name: 'Set Expired Status',
+    $id: Now.ID['br_expired_save_offer'],
+    name: 'Set Expired Status - Save Offer',
     table: 'x_snc_acenda_crm_e_save_offer_applied',
     when: 'before',
     action: ['update'],

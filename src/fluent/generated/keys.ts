@@ -334,6 +334,14 @@ declare global {
                         id: 'd99004e59f14423da14d034b0b7a09d8'
                         deleted: true
                     }
+                    br_expired_accreditation: {
+                        table: 'sys_script'
+                        id: '1ffb3ba60dff4702adfd5afd0e11a011'
+                    }
+                    br_expired_save_offer: {
+                        table: 'sys_script'
+                        id: '3b7f9b39f89b459686ef42be283c3de7'
+                    }
                     br_expiring_soon: {
                         table: 'sys_script'
                         id: 'f21dfe5028aa427dbd37f2ddaab901aa'
@@ -465,6 +473,7 @@ declare global {
                     set_expired_status: {
                         table: 'sys_script'
                         id: 'f4a4bce3b3a94099829b91d2edc35ef5'
+                        deleted: true
                     }
                     set_expiry_date_on_create: {
                         table: 'sys_script'
