@@ -1,15 +1,20 @@
 import '@servicenow/sdk/global'
 import { BusinessRule } from '@servicenow/sdk/core'
-import { dailyAccreditationStatusCheck } from '../../server/daily_accreditation_status_job.js'
+import { dailyCPDComplianceCheck } from '../../server/daily_cpd_compliance_check.js'
 
+// Note: This creates a business rule that can be converted to a scheduled job
+// The actual scheduled job needs to be created manually in ServiceNow
+// Schedule: Daily at 7:00 AM
 BusinessRule({
-    $id: Now.ID['br_daily_job'],
-    name: 'Daily Accreditation Status Check',
-    table: 'x_snc_acenda_crm_e_adviser_accreditation',
+    $id: Now.ID['daily_cpd_compliance_check_job'],
+    name: 'Daily CPD Compliance Check Job',
+    table: 'sys_trigger', // Temporary table - this will be used as reference for scheduled script
     when: 'async',
-    action: ['update'],
-    script: dailyAccreditationStatusCheck,
-    order: 120,
-    active: true,
-    description: 'Scheduled job to update accreditation statuses and send notifications. Intended to run daily at 6:00 AM.'
+    action: ['insert'],
+    script: dailyCPDComplianceCheck,
+    active: false, // Set to false since this is a template for scheduled job
+    description: 'Daily scheduled job to check and update CPD compliance status for all active advisers. Run daily at 7:00 AM.',
+    $meta: {
+        installMethod: 'demo'
+    }
 })

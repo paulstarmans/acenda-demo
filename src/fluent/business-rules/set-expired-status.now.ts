@@ -1,15 +1,16 @@
 import '@servicenow/sdk/global'
 import { BusinessRule } from '@servicenow/sdk/core'
-import { setExpiredStatus } from '../../server/accreditation_status_logic.js'
+import { setExpiredStatus } from '../../server/save_offer_applied_logic.js'
 
 BusinessRule({
-    $id: Now.ID['br_expired'],
+    $id: Now.ID['set_expired_status'],
     name: 'Set Expired Status',
-    table: 'x_snc_acenda_crm_e_adviser_accreditation',
+    table: 'x_snc_acenda_crm_e_save_offer_applied',
     when: 'before',
     action: ['update'],
+    condition: 'current.x_snc_acenda_crm_e_expiry_date < gs.nowDate() && current.x_snc_acenda_crm_e_status == "pending_approval"',
     script: setExpiredStatus,
-    order: 110,
+    order: 100,
     active: true,
-    description: 'If expiry_date < today AND status is not Suspended, set status to Expired.'
+    description: 'Set status to expired if expiry date has passed and status is still pending approval'
 })
